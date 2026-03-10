@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AJAX Search Suggestions</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+margin:50px;
+}
+
+#search{
+width:300px;
+padding:10px;
+font-size:16px;
+}
+
+#suggestions{
+width:300px;
+border:1px solid #ccc;
+display:none;
+}
+
+.suggestion{
+padding:8px;
+cursor:pointer;
+border-bottom:1px solid #eee;
+}
+
+.suggestion:hover{
+background:#f0f0f0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Product Search</h2>
+
+<input type="text" id="search" placeholder="Search product..." autocomplete="off">
+
+<div id="suggestions"></div>
+
+<script>
+
+// sample data (simulating database)
+var products = [
+{name:"iPhone 14", category:"Mobile"},
+{name:"Samsung Galaxy S23", category:"Mobile"},
+{name:"Sony Headphones", category:"Accessories"},
+{name:"Apple Watch", category:"Wearable"},
+{name:"Dell Laptop", category:"Computer"},
+{name:"HP Laptop", category:"Computer"},
+{name:"Canon Camera", category:"Electronics"}
+];
+
+$("#search").keyup(function(){
+
+var query = $(this).val().toLowerCase();
+var output = "";
+
+if(query.length > 0){
+
+products.forEach(function(product){
+
+// important search column = name
+if(product.name.toLowerCase().includes(query)){
+
+output += "<div class='suggestion'>"+product.name+"</div>";
+
+}
+
+});
+
+$("#suggestions").html(output);
+$("#suggestions").show();
+
+}else{
+
+$("#suggestions").hide();
+
+}
+
+});
+
+$(document).on("click",".suggestion",function(){
+
+$("#search").val($(this).text());
+$("#suggestions").hide();
+
+});
+
+</script>
+
+</body>
+</html>
